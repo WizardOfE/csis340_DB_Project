@@ -114,7 +114,29 @@ HAVING count(DISTINCT fi.food_barcode) = 100;
 
 -- 19
 -- Which products have all but one vegan ingredients? For example, product A has 10 ingredients, 9 are vegan, 1 is not so it qualifies. Product B has 5 ingredients, 3 are vegan but 2 are not, it does not qualify.
--- TODO: skipped
+-- this selects barcodes
+SELECT
+    pnv.barcode
+FROM (
+    SELECT 
+        fi1.food_barcode as barcode,
+        count(*) AS total_count
+    FROM food_ingredient fi1
+    JOIN ingredient i
+        ON i.name = fi1.ingredient_name
+    GROUP BY fi1.food_barcode
+) as pnv --prod_not_vegan
+JOIN (
+    SELECT 
+        fi2.food_barcode as barcode,
+        count(*) FILTER (WHERE i.is_vegan) AS vegan_count
+    FROM food_ingredient fi2
+    JOIN ingredient i
+        ON i.name = fi2.ingredient_name
+    GROUP BY fi2.food_barcode
+) AS pv -- prod vegan
+ON pv.barcode = pnv.barcode
+WHERE (pnv.total_count - 1) = pv.vegan_count;
 
 -- 20 done
 select food_product.name from food_product 

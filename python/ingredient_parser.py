@@ -5,9 +5,12 @@ from common import *
 filename = "../content/ingredients.json"
 out_path = "../test_data/ingredients.sql"
 TABLE_NAME = "ingredient"
-COL_NAMES = "name, title, wikidata"
+COL_NAMES = "name, title, wikidata, is_vegan, is_vegetarian"
 json_field_names = ["name",
-                    "wikidata"
+                    "wikidata",
+                    "vegan",
+                    "vegetarian"
+
                     # "parents",
                     # "children"
                     ]
@@ -23,19 +26,39 @@ ing_writer = DataWriter(outfile, MAX_CHUNKS, TABLE_NAME, COL_NAMES)
 
 # Usage
 for data in parse_json(filename):
+    # for each key in data
     for obj in data:
-        if obj[0:2] == "en":
+        # if contains en
+        if "en" in data[obj]["name"]:
 
             second_layer_list = []
 
+            # add name aka part of key
             second_layer_list.append( "\'" + str(obj[3:]) + "\'" )
 
-            for field in json_field_names:
-                second_layer_list.append( "\'" + str(data[obj][field]["en"]).replace("'", "''") + "\'" if field in data[obj] and "en" in data[obj][field] else "NULL")
+            # add title aka name
+            second_layer_list.append( "\'" + str(data[obj]["name"]["en"]).replace("'", "''") + "\'" )
+
+            #add wiki
+            second_layer_list.append( "\'" + str(data[obj]["wikidata"]["en"]).replace("'", "''") + "\'" if "wikidata" in data[obj] else "NULL")
+
+            # add veg and veg
+            # things will be true by default. aka Maybe is true
+            # if things don't exist, null
+            if("vegetarian" not in data[obj]):
+                second_layer_list.append("NULL")
+            else:
+                second_layer_list.append( "FALSE" if not (data[obj]["vegetarian"]["en"] == "yes") else "TRUE")
+
+            if ("vegan" not in data[obj]):
+                second_layer_list.append("NULL")
+            else:
+                second_layer_list.append( "FALSE" if not (data[obj]["vegan"]["en"] == "yes") else "TRUE")
                 
             row_out = "(" +",".join(second_layer_list)+ ")"
+
             # add data to our writer
-            ing_writer.add(row_out)     
+            ing_writer.add(row_out)  
 
 # flush what is left over
 ing_writer.flush()   
