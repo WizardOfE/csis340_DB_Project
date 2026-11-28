@@ -10,7 +10,8 @@ select * from additive where is_vegan = '1';
 -- 5 done
 select brand_owner, count(brand_owner) from food_product group by brand_owner having count(brand_owner) > 99;
 
--- 6 interpreting "average" NOVA group as "mode" TODO: unfinished
+-- 6 done
+-- interpreting "average" NOVA group as "mode" TODO: unfinished
 -- What is the average NOVA group of each brands products?
 SELECT 
     brand_owner,
@@ -21,7 +22,7 @@ GROUP BY brand_owner;
 -- 7 done
 select additive_code, count(additive_code) as count_adds from food_additive group by additive_code order by count_adds desc limit 1;
 
--- 8 need to change how average is found ig TODO: unfinished
+-- 8 done
 -- For those products with more additives than average, what is the average NOVA score?
 SELECT 
     avg(fp.ecoscore)
