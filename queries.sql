@@ -12,9 +12,11 @@ select brand_owner, count(brand_owner) from food_product group by brand_owner ha
 
 -- 6 interpreting "average" NOVA group as "mode" TODO: unfinished
 -- What is the average NOVA group of each brands products?
-select brand_name, nova_group as mode_nova_group from (
-  select brand_name, nova_group, count(nova_group) as foo from food_product group by nova_group, brand_name
-)  
+SELECT 
+    brand_owner,
+    avg(nova_group :: INTEGER) -- casting bc not integer
+FROM food_product
+GROUP BY brand_owner;
 
 -- 7 done
 select additive_code, count(additive_code) as count_adds from food_additive group by additive_code order by count_adds desc limit 1;
@@ -74,8 +76,32 @@ select name from food_product where barcode in (
   )
 );
 
--- 14 For each vitamin's associated products, what is the average nutriscore, averge number of ingredients, and average number of additives?
--- TODO: skipped
+-- 14 done
+-- For each vitamin's associated products, what is the average nutriscore, averge number of ingredients, and average number of additives?
+WITH ingredient_cnt AS (
+    SELECT
+        food_barcode,
+        count(*) as ing_count
+    FROM food_ingredient
+    GROUP BY food_barcode
+),
+additive_cnt AS (
+    SELECT
+        food_barcode,
+        count(*) as add_count
+    FROM food_ingredient
+    GROUP BY food_barcode
+)
+SELECT
+    fv.vitamin_name,
+    avg(fp.ns_point) as avg_nutriscore,
+    avg(ic.ing_count) as avg_ingredients,
+    avg(ac.add_count) as avg_additives
+FROM food_vitamin fv
+JOIN food_product fp ON fp.barcode = fv.food_barcode
+JOIN additive_cnt ac ON ac.food_barcode = fv.food_barcode
+JOIN ingredient_cnt ic ON ic.food_barcode = fv.food_barcode
+GROUP BY fv.vitamin_name;
 
 -- 15 done
 select p.name, count(f_nut) as nutrients, count(f_vit) as vitamins, count(f_all) as allergens, count(f_add) as additives from food_product p
@@ -101,7 +127,8 @@ and food_allergen.allergen_name in (
 ) 
 group by food_product.name;
 
--- 18 Which ingredients and allergens have 100 products in common?
+-- 18 done
+-- Which ingredients and allergens have 100 products in common?
 SELECT
     fi.ingredient_name,
     fa.allergen_name,
@@ -112,7 +139,7 @@ JOIN food_allergen fa
 GROUP BY fi.ingredient_name, fa.allergen_name
 HAVING count(DISTINCT fi.food_barcode) = 100;
 
--- 19
+-- 19 done
 -- Which products have all but one vegan ingredients? For example, product A has 10 ingredients, 9 are vegan, 1 is not so it qualifies. Product B has 5 ingredients, 3 are vegan but 2 are not, it does not qualify.
 -- this selects barcodes
 SELECT

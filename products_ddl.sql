@@ -18,7 +18,7 @@ CREATE TABLE food_product (
     -- more columns relating products to other tables (probably a lot of foreign keys)
 );
 
-    
+CREATE INDEX brand_owner_idx ON food_product (brand_owner);
 -- creating vitamin
 
 CREATE TABLE vitamin (
