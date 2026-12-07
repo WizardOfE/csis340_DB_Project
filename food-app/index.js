@@ -20,4 +20,43 @@ app.get("/:page", (req, res) => {
 	res.sendFile(path.join(__dirname, "public", `${req.params.page}.html`))
 });
 
+app.get("/api/products", async (req, res) => {
+	let query = `SELECT * FROM food_product LIMIT 50;`
+	try {
+		let result = (await db.pgGetPool().query(query)).rows;
+		console.log(result);
+		res.status(200).json(result);
+
+	} catch (e) {
+		console.log(e)
+		res.status(500).json({status: "error", message: e})
+}
+})
+
+app.get("/api/allergens", async (req, res) => {
+	let query = `SELECT * FROM allergen LIMIT 50;`
+	try {
+		let result = (await db.pgGetPool().query(query)).rows;
+		console.log(result);
+		res.status(200).json(result);
+
+	} catch (e) {
+		console.log(e)
+		res.status(500).json({status: "error", message: e})
+	}
+})
+
+app.get("/api/ingredients", async (req, res) => {
+	let query = `SELECT * FROM ingredient LIMIT 50;`
+	try {
+		let result = (await db.pgGetPool().query(query)).rows;
+		console.log(result);
+		res.status(200).json(result);
+
+	} catch (e) {
+		console.log(e)
+		res.status(500).json({status: "error", message: e})
+	}
+})
+
 app.listen(3000, () => console.log("listening on port 3000"))
