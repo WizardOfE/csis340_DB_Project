@@ -1,3 +1,78 @@
+#page-head {
+    position: relative;
+    width:100;
+    background-color: rgb(39, 194, 39);
+}
+
+#header-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#page-title {
+    font-size:30px;
+    color:white;
+    padding:10px;
+}
+
+
+/* Boddy elements */
+#page-body {
+    position: relative;
+    padding-top:10px;
+    padding-left:20px;
+    padding-right:20px;
+    margin:auto;
+    width:100%;
+}
+
+#body-head {
+    font-size:30px;
+    color:black;
+    padding:10px;
+}
+
+/* search elements */
+.search_container {
+  position: relative;
+  display:flex;
+  flex-direction: row;
+  width:80%;
+  align-items: center;
+  gap:10px;
+}
+
+.search_icon {
+  position: relative;
+  svg {
+    height:40px;
+    width: 40px;
+  }
+}
+
+table {
+  font-family: Arial, Helvetica, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+td, th {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+input[type=text] {
+  position: relative;
+  width: 80%;
+  padding: 12px;
+  margin: 10px 0;
+  box-sizing: border-box;
+  border: 2px solid rgb(39, 194, 39);
+  border-radius: 8px;
+}
+
 .roboto-thin {
   font-family: "Roboto", sans-serif;
   font-optical-sizing: auto;

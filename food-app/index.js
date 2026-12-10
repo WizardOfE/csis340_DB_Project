@@ -24,7 +24,7 @@ app.get("/api/products", async (req, res) => {
 	let query = `SELECT * FROM food_product LIMIT 50;`
 	try {
 		let result = (await db.pgGetPool().query(query)).rows;
-		console.log(result);
+		//console.log(result);
 		res.status(200).json(result);
 
 	} catch (e) {
@@ -37,7 +37,7 @@ app.get("/api/allergens", async (req, res) => {
 	let query = `SELECT * FROM allergen LIMIT 50;`
 	try {
 		let result = (await db.pgGetPool().query(query)).rows;
-		console.log(result);
+		//console.log(result);
 		res.status(200).json(result);
 
 	} catch (e) {
@@ -50,7 +50,7 @@ app.get("/api/ingredients", async (req, res) => {
 	let query = `SELECT * FROM ingredient LIMIT 50;`
 	try {
 		let result = (await db.pgGetPool().query(query)).rows;
-		console.log(result);
+		//console.log(result);
 		res.status(200).json(result);
 
 	} catch (e) {

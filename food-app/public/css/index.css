@@ -1,39 +1,3 @@
-#page-head {
-    position: relative;
-    width:100;
-    background-color: rgb(39, 194, 39);
-}
-
-#header-container {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-#page-title {
-    font-size:30px;
-    color:white;
-    padding:10px;
-}
-
-
-/* Boddy elements */
-#page-body {
-    position: relative;
-    padding-top:10px;
-    padding-left:20px;
-    padding-right:20px;
-    margin:auto;
-    width:100%;
-}
-
-#body-head {
-    font-size:30px;
-    color:black;
-    padding:10px;
-}
-
 #selection-container{
     display: flex;
     flex-direction: column;
