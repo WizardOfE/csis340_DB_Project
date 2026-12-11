@@ -17,6 +17,34 @@
     padding:10px;
 }
 
+.not-found {
+  color: red;
+}
+
+.hide-element {
+  display: none;
+}
+
+.title-element {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap:10px;
+}
+.icon-vegan {
+  height:20px;
+  width: 20px;
+  fill:green;
+}
+
+.flex-row{
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  gap:10px;
+  align-items: center;
+}
+
 
 /* Boddy elements */
 #page-body {

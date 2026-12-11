@@ -55,3 +55,11 @@ async function deleteTableChildren(table_id){
     let table = document.getElementById(table_id).querySelector("tbody");
     table.innerHTML = ""
 }
+
+function setNotFound() {
+    document.getElementById('mess-not-found').classList.remove("hide-element")
+}
+
+function clearNotFound() {
+    document.getElementById('mess-not-found').classList.add("hide-element")
+}

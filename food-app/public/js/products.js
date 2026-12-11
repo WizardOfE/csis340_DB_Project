@@ -26,7 +26,10 @@ async function newSearch() {
 function populateTable(data, table_id) {
     // get table
     let table = document.getElementById(table_id).querySelector("tbody");
+    clearNotFound()
     deleteTableChildren("dyn-table");
+
+    if(!data.length) {setNotFound(); return;}
 
     // iteratte data
     for (const row of data) {
