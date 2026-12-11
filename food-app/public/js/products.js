@@ -1,4 +1,10 @@
 async function main() {
+     document.getElementById("prod_search_box").addEventListener("keydown", function(event) {
+        if (event.key === "Enter") {
+            newSearch()
+        }
+    });  
+
     await getData();
 }
 

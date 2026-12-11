@@ -37,6 +37,8 @@
   fill:green;
 }
 
+
+
 .flex-row{
   position: relative;
   display: flex;
@@ -106,6 +108,10 @@
     height:40px;
     width: 40px;
   }
+}
+
+.search_icon:hover{
+  background-color: rgb(224, 222, 222);
 }
 
 table {

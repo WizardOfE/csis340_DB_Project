@@ -62,7 +62,7 @@ app.get("/api/ingredients", async (req, res) => {
 app.post("/api/products", async (req, res) => {
 	let r = req.body.query;
 	console.log(r)
-	let query = `select * from food_product where name ~* '(${r})' LIMIT 50;`
+	let query = `select * from food_product where name ~* '(${r})' or barcode ~* '(${r})' LIMIT 50;`
 	try {
 		let result = (await db.pgGetPool().query(query)).rows;
 		//console.log(result);
@@ -90,7 +90,7 @@ app.post("/api/allergens", async (req, res) => {
 
 app.post("/api/ingredients", async (req, res) => {
 	let r = req.body.query;
-	let query = `select * from ingredient where title ~* '(${r})' or barcode ~* '(${r})' LIMIT 50;`
+	let query = `select * from ingredient where title ~* '(${r})' LIMIT 50;`
 	try {
 		let result = (await db.pgGetPool().query(query)).rows;
 		//console.log(result);
