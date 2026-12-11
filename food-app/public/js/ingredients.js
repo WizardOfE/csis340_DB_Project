@@ -27,6 +27,7 @@ async function newSearch() {
 
 
 function populateTable(data, table_id) {
+    console.log(data)
     // get table
     let table = document.getElementById(table_id).querySelector("tbody");
     deleteTableChildren("dyn-table");
