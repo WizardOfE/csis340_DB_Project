@@ -48,6 +48,30 @@
 .text-element {
   font-size: 25px;
 }
+#elements-box{
+  top:20px;
+  display: flex;
+  flex-direction: column;
+  gap:10px;
+}
+
+.list-box {
+  position: relative;
+  border-color: black;
+  border-width: 2px;
+  padding: 3px;
+  border-style: solid;
+  
+  gap: 3px;
+  display: flex;
+  flex-direction: column;
+  width: fit-content;
+
+  h4{
+    font-size: 25px;
+    color:green;
+  }
+}
 
 
 /* Boddy elements */
