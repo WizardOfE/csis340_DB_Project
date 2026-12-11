@@ -102,5 +102,19 @@ app.post("/api/ingredients", async (req, res) => {
 	}
 })
 
+app.post("/api/product", async (req, res) => {
+	let b = req.body.barcode;
+	let query = `select * from food_product where barcode = '${b}';`
+	try {
+		let result = ((await db.pgGetPool().query(query)).rows)[0];
+		//console.log(result);
+		res.status(200).json(result);
+
+	} catch (e) {
+		console.log(e)
+		res.status(500).json({status: "error", message: e})
+	}
+})
+
 
 app.listen(3000, () => console.log("listening on port 3000"))

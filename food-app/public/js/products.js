@@ -34,26 +34,35 @@ function populateTable(data, table_id) {
     // iteratte data
     for (const row of data) {
         //console.log(row);
-        const {name, id, barcode, brand_owner} = row;
 
         table.append(
-            addRow(brand_owner, name, barcode)
+            addRow(row)
         );
     }
 
 
 
     // for basic insert
-    function addRow(...cell) {
+    function addRow(row) {
+
+        const {name, id, barcode, brand_owner} = row;
         // create row
         let main = document.createElement("tr");
 
-        for (const row of cell) {
-            let cell = document.createElement("td");
-            cell.textContent = row;
+        let bo_ele = document.createElement("td");
+        bo_ele.textContent = brand_owner;
 
-            main.append(cell);
-        }
+        let n_ele = document.createElement("td");
+        n_ele.textContent = name;
+
+        let barcode_ele = document.createElement("td");
+        let barcode_text = document.createElement('a');
+        barcode_text.textContent = barcode;
+        barcode_text.href = `${window.location.origin}/product?barcode=${barcode}`
+        barcode_ele.append(barcode_text)
+
+
+        main.append(bo_ele,n_ele,barcode_ele);
 
         return main;
     }

@@ -45,6 +45,10 @@
   align-items: center;
 }
 
+.text-element {
+  font-size: 25px;
+}
+
 
 /* Boddy elements */
 #page-body {
