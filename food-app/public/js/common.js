@@ -50,3 +50,8 @@ async function fetchPost(link, params) {
 async function fetchPostBackend(route, params) {
     return await fetchPost(`${window.location.origin}/api` + route, params)
 }
+
+async function deleteTableChildren(table_id){
+    let table = document.getElementById(table_id).querySelector("tbody");
+    table.innerHTML = ""
+}

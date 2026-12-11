@@ -1,17 +1,36 @@
 async function main() {
-    let ingredients = await fetchGetBackend("/products");
-    console.log(ingredients)
-
-    populateTable(ingredients, "dyn-table")
+    await getData();
 }
+
+async function getData() {
+    let products = await fetchGetBackend("/products");
+    populateTable(products, "dyn-table")
+}
+
+
+async function newSearch() {
+    let query = document.getElementById("prod_search_box").value;
+
+    // if empty, default data
+    if (query == "") {
+        getData(); return;
+    }
+
+    let products = await fetchPostBackend("/products", {query});
+    populateTable(products, "dyn-table")
+
+    console.log(products)
+}
+
 
 function populateTable(data, table_id) {
     // get table
-    let table = document.getElementById(table_id);
+    let table = document.getElementById(table_id).querySelector("tbody");
+    deleteTableChildren("dyn-table");
 
     // iteratte data
     for (const row of data) {
-        console.log(row);
+        //console.log(row);
         const {name, id, barcode, brand_owner} = row;
 
         table.append(

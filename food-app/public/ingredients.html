@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>Ingredients</title>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    	<meta type="description" content="Home page for csis430 project">
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+		<link rel="stylesheet" href="css/reset.css">
+		<link rel="stylesheet" href="css/common.css">
+		<link rel="stylesheet" href="css/index.css">
+	</head>
+	<body>
+        <div id="page-head">
+			<div id="header-container">
+				<h3 id="page-title" class="roboto-semibold">340 food project</h3>
+			</div>
+		</div>
+		<div id="page-body">
+			<div id="body-head" class="roboto-thin"><a>Search Ingredients</a></div>
+			<div id="prod_search_container" class="search_container">
+				<input id="prod_search_box" class="search_box" type="text">
+				<div id="prod_search_icon" class="search_icon" onclick="newSearch()">
+					<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" ><path d="M19.6,21l-6.3-6.3q-0.75,0.6-1.72,0.95T9.5,16q-2.72,0-4.61-1.89Q3,12.23 3,9.5Q3,6.77 4.89,4.89T9.5,3t4.61,1.89T16,9.5q0,1.1-0.35,2.07T14.7,13.3L21,19.6L19.6,21ZM9.5,14q1.88,0 3.19-1.31T14,9.5T12.69,6.31T9.5,5T6.31,6.31T5,9.5t1.31,3.19T9.5,14Z"/></svg>
+				</div>
+			</div>
+			<table id="dyn-table" class="dyn-table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Wikidata</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+		</div>
+		<script src="js/common.js"></script>
+		<script src="js/ingredients.js"></script>
+	</body>
+	</body>
+</html>

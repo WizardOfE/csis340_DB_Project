@@ -59,4 +59,20 @@ app.get("/api/ingredients", async (req, res) => {
 	}
 })
 
+app.post("/api/products", async (req, res) => {
+	let r = req.body.query;
+	console.log(r)
+	let query = `select * from food_product where name ~* '(${r})' LIMIT 50;`
+	try {
+		let result = (await db.pgGetPool().query(query)).rows;
+		//console.log(result);
+		res.status(200).json(result);
+
+	} catch (e) {
+		console.log(e)
+		res.status(500).json({status: "error", message: e})
+}
+})
+
+
 app.listen(3000, () => console.log("listening on port 3000"))
